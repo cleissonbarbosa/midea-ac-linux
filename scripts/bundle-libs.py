@@ -9,6 +9,7 @@ import sys
 app = Path(sys.argv[1]).resolve()
 lib = app / "usr/lib"
 lib.mkdir(parents=True, exist_ok=True)
+(lib / "gio/modules").mkdir(parents=True)
 doc = app / "usr/share/doc/midea-ac-linux"
 system = re.compile(r"^lib(c|m|dl|rt|pthread|resolv|util|anl|gcc_s|stdc\+\+)\.so\.")
 clean = dict(os.environ, LC_ALL="C")
