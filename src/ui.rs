@@ -3,7 +3,7 @@ use crate::{
     cloud::{Pairing, Service},
     i18n::{self, Language, t},
     theme::{self, Theme},
-    tray::Tray,
+    tray::{Tray, TrayAction},
     worker::{self, Action, Stage, View},
 };
 use gtk::{
@@ -167,9 +167,12 @@ impl Ui {
         let provider = theme::install();
         let theme = Theme::load();
         theme.apply(&provider);
+        let tray = Tray::new(demo);
         let win = gtk::ApplicationWindow::new(app);
-        win.set_position(gtk::WindowPosition::Center);
-        win.set_type_hint(gdk::WindowTypeHint::Dialog);
+        if matches!(tray, Tray::X11(_)) {
+            win.set_position(gtk::WindowPosition::Center);
+            win.set_type_hint(gdk::WindowTypeHint::Dialog);
+        }
         win.set_resizable(false);
         win.set_decorated(false);
         win.set_icon(Some(&theme.icon("snow", "ACCENT", 48)));
@@ -188,20 +191,18 @@ impl Ui {
         style(&menu, "popup");
         menu.set_size_request(334, -1);
         pop.add(&menu);
-        for w in [win.upcast_ref::<gtk::Window>(), &pop] {
-            w.connect_delete_event(|w, _| {
+        pop.connect_delete_event(|w, _| {
+            w.hide();
+            Propagation::Stop
+        });
+        pop.connect_key_press_event(|w, e| {
+            if e.keyval() == gdk::keys::constants::Escape {
                 w.hide();
                 Propagation::Stop
-            });
-            w.connect_key_press_event(|w, e| {
-                if e.keyval() == gdk::keys::constants::Escape {
-                    w.hide();
-                    Propagation::Stop
-                } else {
-                    Propagation::Proceed
-                }
-            });
-        }
+            } else {
+                Propagation::Proceed
+            }
+        });
         pop.connect_focus_out_event(|w, _| {
             let w = w.clone();
             glib::timeout_add_local_once(Duration::from_millis(160), move || {
@@ -217,7 +218,7 @@ impl Ui {
             pop,
             main,
             menu,
-            tray: Tray::new(),
+            tray,
             provider,
             theme: RefCell::new(theme),
             view: RefCell::new(View {
@@ -230,19 +231,55 @@ impl Ui {
             pending: Cell::new(""),
             last_read: label("", "info"),
         });
-        let u = ui.clone();
-        ui.tray.connect(move || {
-            if u.pop.is_visible() {
-                u.pop.hide()
-            } else {
-                u.pop.show_all();
-                u.tray.place(&u.pop);
-                u.pop.present();
-                let u = u.clone();
-                glib::timeout_add_local_once(Duration::from_millis(65), move || {
-                    u.tray.place(&u.pop)
-                });
+        let weak = Rc::downgrade(&ui);
+        ui.win.connect_delete_event(move |_, _| {
+            if let Some(u) = weak.upgrade() {
+                u.hide()
             }
+            Propagation::Stop
+        });
+        let weak = Rc::downgrade(&ui);
+        ui.win.connect_key_press_event(move |_, e| {
+            if e.keyval() == gdk::keys::constants::Escape {
+                if let Some(u) = weak.upgrade() {
+                    u.hide()
+                }
+                Propagation::Stop
+            } else {
+                Propagation::Proceed
+            }
+        });
+        if let Tray::X11(icon) = &ui.tray {
+            let u = ui.clone();
+            icon.connect(move || {
+                if u.pop.is_visible() {
+                    u.pop.hide()
+                } else {
+                    u.pop.show_all();
+                    u.tray.place(&u.pop);
+                    u.pop.present();
+                    let u = u.clone();
+                    glib::timeout_add_local_once(Duration::from_millis(65), move || {
+                        u.tray.place(&u.pop)
+                    });
+                }
+            });
+        }
+        // Give the panel time to start at login. A hidden window must remain
+        // reachable when a panel is absent, crashes or has no tray extension.
+        let u = ui.clone();
+        let mut missing = 0;
+        glib::timeout_add_local(Duration::from_secs(1), move || {
+            if u.tray.embedded() || u.win.is_visible() {
+                missing = 0;
+            } else {
+                missing += 1;
+                if missing >= 3 {
+                    u.present();
+                    missing = 0;
+                }
+            }
+            glib::ControlFlow::Continue
         });
         let u = ui.clone();
         glib::timeout_add_local(Duration::from_millis(80), move || {
@@ -273,6 +310,25 @@ impl Ui {
                 {
                     drop(current);
                     u.render()
+                }
+            }
+            while let Some(action) = u.tray.next_action() {
+                match action {
+                    TrayAction::Open => u.present(),
+                    TrayAction::Quit => {
+                        if let Some(app) = u.win.application() {
+                            app.quit()
+                        }
+                    }
+                    TrayAction::Change(cmd) => {
+                        let allowed = {
+                            let v = u.view.borrow();
+                            v.online() && v.state.as_ref().is_some_and(|s| s.allows(cmd, &v.caps))
+                        };
+                        if allowed {
+                            u.send(Action::Change(cmd))
+                        }
+                    }
                 }
             }
             glib::ControlFlow::Continue
@@ -464,7 +520,7 @@ impl Ui {
             None => format!("Midea · {}", t(self.status(&v).0)),
         };
         self.tray
-            .update(&theme.icon("snow", icon_color, 16), &tooltip);
+            .update(&theme, icon_color, &tooltip, &v, self.busy.get());
         drop(theme);
         clear(&self.main);
         clear(&self.menu);
@@ -485,7 +541,9 @@ impl Ui {
             }
         };
         grow(&self.main, &page);
-        self.tray_menu(&v);
+        if matches!(self.tray, Tray::X11(_)) {
+            self.tray_menu(&v);
+        }
         self.main.show_all();
         self.menu.show_all();
         if self.pop.is_visible() {

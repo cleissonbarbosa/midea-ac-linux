@@ -85,6 +85,7 @@ pub fn message(text: &str) -> String {
 }
 fn english(text: &str) -> &str {
     match text {
+        "Bandeja indisponível." => "System tray unavailable.",
         "Frio" => "Cool",
         "Automático" | "Automática" => "Auto",
         "Desumidificar" => "Dry",

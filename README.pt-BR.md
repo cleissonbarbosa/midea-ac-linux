@@ -8,7 +8,7 @@
 [![Versão](https://img.shields.io/github/v/release/cleissonbarbosa/midea-ac-linux)](https://github.com/cleissonbarbosa/midea-ac-linux/releases/latest)
 [![Licença](https://img.shields.io/badge/licença-AGPL--3.0--or--later-7653A6)](LICENSE)
 
-Controle seu ar-condicionado Midea pelo Linux. Ajuste a temperatura, o modo e a velocidade do ventilador pela bandeja do sistema sem abrir a janela principal. O aplicativo usa Rust, GTK 3 e a rede local.
+Controle seu ar-condicionado Midea pelo Linux em **Wayland e X11**. Ajuste a temperatura, o modo e a velocidade do ventilador pela bandeja do sistema sem abrir a janela principal. O aplicativo usa Rust, GTK 3 e a rede local.
 
 A interface está disponível em **português do Brasil e inglês**. No primeiro uso, o app segue o idioma do sistema quando compatível. Clique em **PT** ou **EN** no topo da janela para trocar de idioma. A escolha fica salva.
 
@@ -32,8 +32,8 @@ As imagens usam valores simulados. Execute `ar-midea --demo` para experimentar s
 
 | Componente | Suporte |
 | --- | --- |
-| Ambiente | Linux X11 com GTK 3 e bandeja XEmbed. Testado com i3 e i3bar. A bandeja não tem suporte nativo a Wayland. |
-| Pacotes | Ubuntu 24.04, x86-64. Para outros ambientes compatíveis, compile o código-fonte. |
+| Ambiente | Wayland nativo com bandeja StatusNotifierItem ou X11 com XEmbed (i3bar). A janela principal funciona mesmo sem bandeja. |
+| Pacotes | AppImage para Linux x86-64 com glibc, compilado no Ubuntu 22.04. Também há pacotes Debian e tar para Ubuntu 24.04 x86-64. |
 | Ar-condicionado | Midea residencial com protocolo LAN V2 ou V3, tipo `0xAC`. O projeto tem como referência a linha AI Ecomaster Frio. |
 | Primeira conexão | Unidades V3 exigem token e chave do aparelho. Autorize a consulta com uma conta compatível ou informe o par existente para conectar sem internet. |
 | Limitações | Sem login social direto, pareamento por QR de compartilhamento, acesso remoto ou agendamentos. As funções variam conforme o aparelho. |
@@ -47,6 +47,15 @@ Baixe um pacote e o arquivo `SHA256SUMS` em [Releases](https://github.com/cleiss
 ```sh
 sha256sum -c --ignore-missing SHA256SUMS
 ```
+
+**AppImage** · Baixe o arquivo com final `.AppImage` em [Releases](https://github.com/cleissonbarbosa/midea-ac-linux/releases/latest). Guarde-o na pasta de aplicativos de sua preferência, dê permissão de execução e abra o arquivo. Não é preciso instalar Rust nem usar sudo.
+
+```sh
+chmod +x Midea-AC-Linux-*-x86_64.AppImage
+./Midea-AC-Linux-*-x86_64.AppImage
+```
+
+O AppImage inclui GTK 3 e as bibliotecas de cliente X11 e Wayland. Requer um Linux compatível com glibc 2.35 ou mais recente, uma sessão D-Bus e um cofre Secret Service para as chaves V3. Se o FUSE estiver indisponível, use `./Midea-AC-Linux-*-x86_64.AppImage --appimage-extract-and-run`. Veja [bandeja e inicialização](docs/guia.pt-BR.md#wayland-e-x11).
 
 **Ubuntu 24.04** · Instale o pacote Debian e procure **Midea AC Linux** no menu de aplicativos.
 

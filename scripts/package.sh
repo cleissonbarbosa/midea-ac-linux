@@ -53,7 +53,7 @@ Homepage: https://github.com/cleissonbarbosa/midea-ac-linux
 Depends: libc6 (>= 2.39), libgcc-s1, libgtk-3-0t64, libglib2.0-0t64, libgdk-pixbuf-2.0-0, libssl3t64, libdbus-1-3, librsvg2-common, ca-certificates
 Recommends: gnome-keyring
 Description: Local control for Midea air conditioners
- GTK 3 desktop app with X11 tray controls and energy monitoring.
+ GTK 3 desktop app with Wayland and X11 tray controls and energy monitoring.
  The interface supports English and Brazilian Portuguese.
 EOF
 dpkg-deb --root-owner-group --build "$root" "dist/$deb"

@@ -33,7 +33,15 @@ If discovery fails, the app waits 12 seconds before trying the last IP and activ
 
 The AC state is refreshed roughly every eight seconds. Energy and humidity readings refresh less frequently. A dash means a reading is unavailable. Total energy is the cumulative reading reported by the unit, not necessarily the current month. Compare it with SmartHome to confirm the scale.
 
-Closing the window leaves the app in the tray. **Quit** stops it without turning off the AC. Exit before upgrading, then open the new version.
+When a tray is present, closing the window leaves the app in the tray. **Quit** stops it without turning off the AC. Exit before upgrading, then open the new version.
+
+### Wayland and X11
+
+GTK selects the display backend. On Wayland the app publishes a StatusNotifierItem and DBusMenu. Click or right-click the snowflake, depending on your panel. Use the temperature submenu, power, mode, fan speed, swing, AI Ecomaster and Turbo controls. The panel draws its own menu. On X11 the app uses the XEmbed popup shown in the screenshots.
+
+KDE Plasma and panels with an enabled SNI tray can display the indicator. On GNOME, you may need [AppIndicator and KStatusNotifierItem Support](https://extensions.gnome.org/extension/615/appindicator-support/). On Sway or Hyprland, enable a tray such as the Waybar tray module. With no tray available, even `--tray` opens the main window after a short delay. Closing the window then exits the app.
+
+To test native Wayland, exit the running instance and launch `GDK_BACKEND=wayland ar-midea --demo`. For AppImage, substitute its executable path for `ar-midea`. Keep the file in a stable location and add its absolute path with `--tray` to your desktop's startup applications if desired.
 
 ### Autostart
 
@@ -44,7 +52,7 @@ mkdir -p ~/.config/autostart
 cp /usr/share/doc/midea-ac-linux/autostart.desktop ~/.config/autostart/br.local.ArMidea.desktop
 ```
 
-Your desktop must process XDG autostart entries. On i3 you can use `dex --autostart --environment i3`. Remove only the Midea entry to disable autostart. If your desktop has no XEmbed tray, launch the main window directly.
+Your desktop must process XDG autostart entries. On i3 you can use `dex --autostart --environment i3`. Remove only the Midea entry to disable autostart.
 
 | Command | Behavior |
 | --- | --- |

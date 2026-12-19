@@ -39,7 +39,7 @@ O app não salva a senha da conta. O token e a chave da unidade ficam no cofre d
 
 ## Uso diário
 
-- O ícone aparece ao entrar no i3. Abrir a janela de novo reutiliza a mesma instância. Fechar a janela mantém a bandeja ativa. **Sair** encerra o programa sem enviar comandos ao ar.
+- Abrir a janela de novo reutiliza a mesma instância. Se houver bandeja, fechar a janela mantém o ícone ativo. **Sair** encerra o programa sem enviar comandos ao ar.
 - A janela e a bandeja compartilham a última leitura confirmada. Com a conexão ativa, a consulta de estado ocorre a cada 8 segundos aproximadamente. Energia e umidade são atualizadas em intervalos maiores. Se a conexão cair, o app descarta comandos pendentes e procura a mesma unidade na rede.
 - A configuração inicial pode exigir internet. Os comandos, as leituras e as tentativas de reconexão usam a rede local. O app do PC não oferece acesso remoto nem agendamentos.
 - Os comandos ficam desabilitados quando o aparelho não informa suporte ou o modo atual os impede. Em **Ventilar**, não há ajuste de temperatura. Em **Automático** e **Desumidificar**, a unidade controla a velocidade.
@@ -68,6 +68,14 @@ O app usa descoberta Midea por UDP nas portas 6445 e 20086 e conexão local por 
 Se o cofre estiver bloqueado, desbloqueie-o na sessão do Ubuntu e escolha **Reverificar cofre**. Se o serviço da Midea rejeitar o login, confirme que a conta usada tem o aparelho cadastrado e confira o código exibido. O app não tenta fazer login sozinho em segundo plano.
 
 
+## Wayland e X11
+
+O GTK escolhe o ambiente gráfico. No Wayland, o aplicativo usa StatusNotifierItem e DBusMenu. Clique no floco de neve ou use o botão direito, conforme o painel. O menu oferece ligar e desligar, temperatura, modo, velocidade, oscilação, AI Ecomaster e Turbo. O visual segue o painel do sistema. No X11, a bandeja XEmbed exibe a janela compacta das capturas.
+
+O KDE Plasma e os painéis com bandeja SNI ativa podem exibir o ícone. No GNOME, pode ser necessário habilitar [AppIndicator and KStatusNotifierItem Support](https://extensions.gnome.org/extension/615/appindicator-support/). No Sway ou Hyprland, ative uma bandeja, como o módulo tray do Waybar. Sem bandeja, mesmo com `--tray`, a janela abre após alguns segundos. Fechá-la nesse caso encerra o aplicativo.
+
+Para testar o Wayland nativo, saia do app em execução e use `GDK_BACKEND=wayland ar-midea --demo`. No AppImage, substitua `ar-midea` pelo caminho do executável. Para iniciar com a sessão, mantenha o arquivo numa pasta fixa e adicione o caminho completo com `--tray` aos aplicativos de inicialização do ambiente gráfico.
+
 ## Idioma e inicialização
 
 O botão **EN** muda o aplicativo para inglês. **PT** volta ao português. A escolha fica em `~/.config/ar-midea/language`. Para indicar o idioma de uma execução, use `ar-midea --lang pt-BR` ou `ar-midea --lang en`.
@@ -79,7 +87,7 @@ mkdir -p ~/.config/autostart
 cp /usr/share/doc/midea-ac-linux/autostart.desktop ~/.config/autostart/br.local.ArMidea.desktop
 ```
 
-Em sessões i3, habilite o processamento de entradas XDG com `dex --autostart --environment i3` se necessário. Se não houver bandeja XEmbed, abra o app pelo menu. Para desativar a inicialização automática, retire apenas a entrada do Midea da pasta de autostart.
+Em sessões i3, habilite o processamento de entradas XDG com `dex --autostart --environment i3` se necessário. Para desativar a inicialização automática, retire apenas a entrada do Midea da pasta de autostart.
 
 | Comando | Resultado |
 | --- | --- |

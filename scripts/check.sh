@@ -7,6 +7,7 @@ cargo clippy --locked --all-targets -- -D warnings
 cargo test --locked
 sh -n instalar.sh
 sh -n packaging/desktop.sh
+sh -n packaging/AppRun
 for script in scripts/*.sh; do bash -n "$script"; done
 if git ls-files | grep -Ei '(^|/)(target|dist|\.env[^/]*|\.config|\.aws|\.ssh|aparelho\.json|descoberta\.json|credentials[^/]*|secrets[^/]*)(/|$)|\.(p12|pem|key|pcap|pcapng)$'; then
     echo 'Private or generated files must not be tracked.' >&2

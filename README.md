@@ -8,7 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/cleissonbarbosa/midea-ac-linux)](https://github.com/cleissonbarbosa/midea-ac-linux/releases/latest)
 [![License](https://img.shields.io/badge/license-AGPL--3.0--or--later-7653A6)](LICENSE)
 
-Control a Midea air conditioner from the Linux desktop or system tray. Change the temperature, fan speed or operating mode without leaving your workspace. The app is written in Rust with GTK 3 and talks to the AC over your local network.
+Control a Midea air conditioner from the Linux desktop or system tray on **Wayland and X11**. Change the temperature, fan speed or operating mode without leaving your workspace. The app is written in Rust with GTK 3 and talks to the AC over your local network.
 
 **English and Brazilian Portuguese** are built in. The app starts in the system language when supported. Use **PT** or **EN** in the title bar to switch and remember your choice.
 
@@ -32,8 +32,8 @@ Screenshots show simulated values. Run `ar-midea --demo` to try the controls wit
 
 | Component | Support |
 | --- | --- |
-| Desktop | Linux X11 with GTK 3 and an XEmbed tray. Tested with i3 and i3bar. Native Wayland tray support is not included. |
-| Downloads | Ubuntu 24.04, x86-64. Build from source for another compatible Linux environment. |
+| Desktop | Native Wayland with a StatusNotifierItem tray, or X11 with XEmbed (i3bar). The main window works without a tray. |
+| Downloads | AppImage for glibc-based x86-64 Linux (built on Ubuntu 22.04), plus Ubuntu 24.04 x86-64 Debian and tar packages. |
 | AC | Residential Midea LAN V2/V3, device type `0xAC`. Designed for the AI Ecomaster cooling-only line. |
 | Setup | V3 needs a device token and key. Obtain them through a supported Midea account with explicit consent, or supply an existing pair offline. |
 | Limitations | No direct social sign-in, sharing-QR pairing, remote access or schedules. Available commands and sensors depend on firmware. |
@@ -47,6 +47,15 @@ Download a package and `SHA256SUMS` from [GitHub Releases](https://github.com/cl
 ```sh
 sha256sum -c --ignore-missing SHA256SUMS
 ```
+
+**AppImage** · Download the file ending in `.AppImage` from [Releases](https://github.com/cleissonbarbosa/midea-ac-linux/releases/latest). Make it executable and run it from a directory where you keep applications. No Rust toolchain or system installation is needed.
+
+```sh
+chmod +x Midea-AC-Linux-*-x86_64.AppImage
+./Midea-AC-Linux-*-x86_64.AppImage
+```
+
+The AppImage bundles GTK 3 and the X11 and Wayland client libraries. It requires a compatible Linux system with glibc 2.35 or later, a desktop D-Bus session and a Secret Service provider for V3 keys. If FUSE is unavailable, use `./Midea-AC-Linux-*-x86_64.AppImage --appimage-extract-and-run`. See [tray support and startup](docs/guide.md#wayland-and-x11).
 
 **Ubuntu 24.04** · Install the Debian package, then launch **Midea AC Linux** from your applications menu.
 

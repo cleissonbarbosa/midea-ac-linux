@@ -2,10 +2,10 @@
 # Run only inside xvfb-run and a fresh D-Bus session. No device or login required.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-bin="${CARGO_TARGET_DIR:-target}/release/ar-midea"
+bin="${1:-${CARGO_TARGET_DIR:-target}/release/ar-midea}"
 tmp=$(mktemp -d)
 export XDG_CONFIG_HOME="$tmp/config" XDG_CACHE_HOME="$tmp/cache" GIO_USE_VFS=local NO_AT_BRIDGE=1
-export G_DEBUG=fatal-criticals
+export G_DEBUG=fatal-criticals GDK_BACKEND=x11
 cleanup(){
     if [[ -n ${pid:-} ]]; then kill "$pid" 2>/dev/null || true; fi
     rm -rf -- "$tmp"
