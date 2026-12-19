@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="110" viewBox="0 0 260 110">
+ <defs>
+  <linearGradient id="body" x2="0.12" y2="1">
+   <stop stop-color="%FG%" stop-opacity=".98"/><stop offset=".65" stop-color="%FG%" stop-opacity=".82"/><stop offset="1" stop-color="%FG%" stop-opacity=".52"/>
+  </linearGradient>
+  <linearGradient id="air" x2="0" y2="1">
+   <stop stop-color="%CYAN%" stop-opacity=".35"/><stop offset="1" stop-color="%CYAN%" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="ed" x2="0" y2="1"><stop stop-color="%FG%"/><stop offset="1" stop-color="%ACCENT%"/></linearGradient>
+ </defs>
+ <rect x="16" y="13" width="228" height="64" rx="13" fill="%BG%" opacity=".32"/>
+ <path d="M16 16Q16 7 26 7H234Q244 7 244 16L241 60Q240 69 230 69H30Q20 69 19 60Z" fill="url(#body)" stroke="url(#ed)"/>
+ <path d="M20 18Q19 11 29 11H231Q241 11 240 18" fill="none" stroke="%FG%" opacity=".7"/>
+ <path d="M25 52Q130 55 235 52" stroke="%BG%" stroke-opacity=".3" stroke-width=".8" fill="none"/>
+ <path d="M31 57H229L226 65H34Z" fill="%SELECTION%"/>
+ <path d="M36 60H224L222 65H38Z" fill="%FG%" opacity=".7"/>
+ <path d="M40 64H220" stroke="%BG%" opacity=".45" stroke-linecap="round"/>
+ <g fill="%BG%" text-anchor="middle" font-family="Inter, sans-serif">
+  <text x="130" y="38" font-weight="600" font-size="10" opacity=".7" letter-spacing=".2">Midea</text>
+  <text x="215" y="40" font-family="monospace" font-size="16">VALUE</text>
+ </g>
+ <circle cx="35" cy="33" r="2" fill="%BG%" opacity=".6"/>
+ <g opacity="BREEZE">
+  <path d="M52 70H208L232 107H28Z" fill="url(#air)" opacity=".55"/>
+  <path d="M77 76q0 12-16 18M105 76q0 17-10 23M130 76v25M155 76q0 17 10 23M183 76q0 12 16 18" fill="none" stroke="%CYAN%" stroke-width="1.65" opacity=".7" stroke-linecap="round"/>
+ </g>
+</svg>

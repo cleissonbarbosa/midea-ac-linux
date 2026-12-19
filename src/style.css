@@ -1,0 +1,89 @@
+@define-color bg0 %BG%;
+@define-color fg0 %FG%;
+@define-color surface0 %SELECTION%;
+@define-color tint %ACCENT%;
+@define-color sea %CYAN%;
+@define-color calm %GREEN%;
+@define-color warn %ORANGE%;
+@define-color bad %RED%;
+@define-color dimmer mix(@fg0,@bg0,0.22);
+@define-color stroke_color mix(@fg0,@bg0,0.84);
+@define-color panel mix(@bg0,@surface0,0.52);
+window, .shell, .shell.background, .popup { background-color: @bg0; color: @fg0; font: 10pt Inter, sans-serif; }
+window { border-radius: 12px; }
+.shell { padding: 18px 22px 20px; }
+.popup { padding: 15px 16px 10px; border-radius: 13px; border: 1px solid @stroke_color; }
+label { color: @fg0; }
+label.title { font-size: 15pt; font-weight: 700; letter-spacing: -0.35px; }
+label.device { font-size: 12pt; font-weight: 600; }
+label.head { font-size: 11pt; font-weight: 600; }
+label.info { font-size: 9pt; color: @dimmer; }
+label.text { font-size: 10pt; color: @dimmer; }
+label.mini { font-size: 8.6pt; font-weight: 500; }
+label.kicker { font-size: 8.2pt; font-weight: 700; color: @tint; letter-spacing: 1.1px; }
+label.metric { font-size: 15pt; font-weight: 600; letter-spacing: -0.45px; }
+label.largetemp { font-size: 38pt; font-weight: 500; letter-spacing: -1.3px; }
+.popup label.largetemp { font-size: 30pt; }
+label.unit { color: @dimmer; font-size: 15pt; }
+label.alert { color: @warn; font-size: 9pt; }
+label.active { color: @calm; }
+label.off { color: @dimmer; }
+label.wait { color: @tint; }
+label.highlight {color:@tint;}
+label.state { font-size: 9pt; font-weight: 600; }
+.panel { padding: 20px; border-radius: 15px; background-color: @panel; border: 1px solid alpha(@fg0, 0.06); }
+.hero { padding: 15px 18px; border-radius: 15px; background-image: linear-gradient(145deg, mix(@bg0,@tint,0.12), mix(@bg0,@sea,0.055)); border: 1px solid alpha(@tint,0.15); }
+.energy { background: @panel; padding: 14px 18px; border-radius: 14px; }
+separator { background-image:none; background-color: @stroke_color; min-height:1px; min-width:1px; }
+button, entry, combobox button.combo, button:checked, button:active {
+  background-image:none; box-shadow:none; text-shadow:none; border:1px solid transparent;
+  color:@fg0; background-color:@surface0; border-radius:9px; padding:6px 11px; min-height:20px; min-width:0;
+  font: 10pt Inter, sans-serif; transition: background-color 120ms ease, border-color 120ms ease;
+}
+button:hover, combobox button.combo:hover { background-color:mix(@surface0,@fg0,.10); }
+button:active {background-color:mix(@surface0,@fg0,.18);}
+button:focus { outline: 2px solid @tint; }
+button:disabled, combobox:disabled, entry:disabled { opacity:0.45; }
+button label, combobox label, entry image { color:inherit; }
+button.round { min-height:38px; min-width:38px; border-radius:24px; padding:0; }
+button.power, button.primary { background-color:@tint; color:@bg0; font-weight:600; }
+button.primary {padding:9px 14px;}
+button.power:hover,button.primary:hover {background-color:mix(@tint,@fg0,.2);}
+button.bare { background-color:transparent; padding:4px 6px; border-radius:8px; }
+button.bare:hover {background-color:@surface0;}
+button.language { background-color:alpha(@tint,0.12); color:@tint; padding:2px 7px; font-size:9pt; font-weight:600; }
+button.language:hover { background-color:alpha(@tint,0.24); }
+button.bare label { font-size:9pt; }
+button.guide-link { color:@tint; padding:0 2px; }
+button.guide-link label { font-weight:600; }
+.guide { padding:22px; background-color:@bg0; border:1px solid @stroke_color; border-radius:12px; }
+.guide-tabs button { background:@surface0; padding:7px 10px; border-radius:8px; margin:0 2px; }
+.guide-tabs button:checked { background:@tint; color:@bg0; font-weight:600; }
+.guide-tabs button:hover:not(:checked) { background:mix(@surface0,@fg0,.10); }
+.guide-tabs button label { color:inherit; }
+label.step { background:alpha(@tint,.15); color:@tint; font-weight:700; border-radius:14px; }
+label.tip { background:alpha(@sea,.08); color:@fg0; padding:11px 14px; border-radius:9px; font-size:9.5pt; }
+button.exit label {color:@dimmer;}
+button.option { padding:8px 3px; border-radius:9px; }
+button.option label { font-size:9pt; font-weight:500; }
+button.option.selected,button.option.selected label { color:@bg0; font-weight:600; }
+button.mint.selected {background:@calm;}
+button.orange.selected {background:@warn;}
+button.cyan.selected {background:@sea;}
+button.lilac.selected {background:@tint;}
+button.option.selected:hover {opacity:.9;}
+entry,combobox button.combo { background-color:mix(@surface0,@fg0,.045); border-color:alpha(@fg0,.07); }
+entry { min-height:25px; padding:7px 12px; }
+entry:focus {border-color:@tint; }
+entry selection {background-color:@tint; color:@bg0;}
+combobox button.combo {padding:4px 10px;min-height:23px;}
+combobox button.combo arrow {color:@dimmer;}
+menu,menuitem {background-color:@surface0;color:@fg0;}
+menuitem:hover {background-color:alpha(@tint,.23);}
+menuitem label {color:@fg0;}
+spinner {color:@tint;}
+scale highlight {background:@tint;}
+scale trough {background:@surface0;}
+scale slider {background:@fg0;}
+tooltip,tooltip.background { color:@fg0; background-color:@surface0; border-radius:6px; }
+tooltip label {color:@fg0;}
