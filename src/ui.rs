@@ -150,7 +150,7 @@ pub fn run(demo: bool, tray_only: bool, lang: Option<Language>) -> glib::ExitCod
         if !tray {
             ui.present()
         }
-        0
+        glib::ExitCode::SUCCESS
     });
     let mut args = vec!["ar-midea".to_owned()];
     if tray_only {

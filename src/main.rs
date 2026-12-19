@@ -82,5 +82,5 @@ fn run() -> anyhow::Result<()> {
         }
     }
     let code = ui::run(demo, tray, lang);
-    std::process::exit(code.value())
+    std::process::exit(i32::from(code))
 }
